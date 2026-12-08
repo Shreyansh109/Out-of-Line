@@ -1,8 +1,9 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System;
+using Unity.Netcode;
 
-public class PlayerMovement : MonoBehaviour
+public class PlayerMovement : NetworkBehaviour
 {
     private InputAction moveAction;
     private Vector2 inputVector;
@@ -64,7 +65,7 @@ public class PlayerMovement : MonoBehaviour
     }
 
     private void Move()
-    {   
+    {   if(!IsOwner) return;
         audioSource.volume = Mathf.Abs(inputVector.x)*System.Convert.ToSingle(isGrounded); // Adjust volume based on movement and grounded state
         if (inputVector.x > 0)
         {

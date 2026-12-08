@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using Unity.Netcode;
 
 public class MainMenuScript : MonoBehaviour
 {
@@ -27,5 +28,17 @@ public class MainMenuScript : MonoBehaviour
         #else
         Application.Quit();
         #endif
+    }
+
+    public void StartHost()
+    {
+        NetworkManager.Singleton.StartHost();
+        //UnityEngine.SceneManagement.SceneManager.LoadScene(1);
+    }
+
+    public void StartClient()
+    {
+        NetworkManager.Singleton.StartClient();
+        //UnityEngine.SceneManagement.SceneManager.LoadScene(1);
     }
 }

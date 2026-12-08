@@ -194,13 +194,15 @@ GameObject:
   - component: {fileID: 2770727548739688385}
   - component: {fileID: 4254642253232387700}
   - component: {fileID: 7805218715311508933}
-  - component: {fileID: 4577785251747558908}
   - component: {fileID: 5618139781274937731}
   - component: {fileID: 7646310890610519828}
   - component: {fileID: 5597958549427316643}
   - component: {fileID: 3953618367843314165}
   - component: {fileID: 7697304428837889950}
   - component: {fileID: 5184159085968926613}
+  - component: {fileID: 8039168655357151496}
+  - component: {fileID: 4577785251747558908}
+  - component: {fileID: 7893893442398364997}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -351,26 +353,6 @@ MonoBehaviour:
   m_DefaultActionMap: 
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
---- !u!114 &4577785251747558908
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 895707048099430593}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c7900c16c2767a4895c1773f10081a8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  flyForce: 1
-  maxFlySpeed: 8
-  jetSmoke: {fileID: 2891759238608114002}
-  thrustFuel: {fileID: 11400000, guid: a490f7c03122aa44eafbf92e906a105e, type: 2}
-  audioSourceSFX: {fileID: 3953618367843314165}
-  jumpSound: {fileID: 8300000, guid: 6b4318e8c46fddf44b9ea7261b120b50, type: 3}
-  landSound: {fileID: 8300000, guid: 5325a422cba6d1847970f9a58eae4cb7, type: 3}
-  jetSound: {fileID: 8300000, guid: 1e6dba981e784eb48a422a743203ae99, type: 3}
 --- !u!61 &5618139781274937731
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -673,6 +655,100 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenuScript
   pauseMenuUI: {fileID: 0}
+--- !u!114 &8039168655357151496
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 895707048099430593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 1671446442
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 0
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 0
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
+--- !u!114 &4577785251747558908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 895707048099430593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c7900c16c2767a4895c1773f10081a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  ShowTopMostFoldoutHeaderGroup: 1
+  flyForce: 1
+  maxFlySpeed: 8
+  jetSmoke: {fileID: 2891759238608114002}
+  thrustFuel: {fileID: 11400000, guid: a490f7c03122aa44eafbf92e906a105e, type: 2}
+  audioSourceSFX: {fileID: 3953618367843314165}
+  jumpSound: {fileID: 8300000, guid: 6b4318e8c46fddf44b9ea7261b120b50, type: 3}
+  landSound: {fileID: 8300000, guid: 5325a422cba6d1847970f9a58eae4cb7, type: 3}
+  jetSound: {fileID: 8300000, guid: 1e6dba981e784eb48a422a743203ae99, type: 3}
+--- !u!114 &7893893442398364997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 895707048099430593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e96cb6065543e43c4a752faaa1468eb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkTransform
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkTransformExpanded: 0
+  AutoOwnerAuthorityTickOffset: 1
+  PositionInterpolationType: 0
+  RotationInterpolationType: 0
+  ScaleInterpolationType: 0
+  PositionLerpSmoothing: 1
+  PositionMaxInterpolationTime: 0.1
+  RotationLerpSmoothing: 1
+  RotationMaxInterpolationTime: 0.1
+  ScaleLerpSmoothing: 1
+  ScaleMaxInterpolationTime: 0.1
+  AuthorityMode: 0
+  TickSyncChildren: 0
+  UseUnreliableDeltas: 0
+  SyncPositionX: 1
+  SyncPositionY: 1
+  SyncPositionZ: 1
+  SyncRotAngleX: 0
+  SyncRotAngleY: 0
+  SyncRotAngleZ: 0
+  SyncScaleX: 1
+  SyncScaleY: 1
+  SyncScaleZ: 1
+  PositionThreshold: 0.001
+  RotAngleThreshold: 0.01
+  ScaleThreshold: 0.01
+  UseQuaternionSynchronization: 0
+  UseQuaternionCompression: 0
+  UseHalfFloatPrecision: 0
+  InLocalSpace: 0
+  SwitchTransformSpaceWhenParented: 0
+  Interpolate: 1
+  SlerpPosition: 0
 --- !u!1 &6811889963961349081
 GameObject:
   m_ObjectHideFlags: 0
