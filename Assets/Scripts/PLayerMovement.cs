@@ -48,6 +48,7 @@ public class PlayerMovement : NetworkBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!IsOwner) return;
         Move();
         //Flying();
         isGrounded = boxCollider.IsTouchingLayers(LayerMask.GetMask("Platform")) || boxCollider.IsTouchingLayers(LayerMask.GetMask("MovingPlatform"));
@@ -55,18 +56,33 @@ public class PlayerMovement : NetworkBehaviour
 
     void FixedUpdate()
     {
+        if (!IsOwner) return;
         Flying();
+    }
+
+    [SerializeField] private PlayerInput playerInput;
+
+    public override void OnNetworkSpawn()
+    {
+        if (playerInput == null)
+            playerInput = GetComponent<PlayerInput>();
+
+        if (playerInput != null)
+            playerInput.enabled = IsOwner;
     }
 
     void OnMove(InputValue value)
     {
+        Debug.Log($"{gameObject.name} | IsOwner: {IsOwner} | IsClient: {IsClient}");
+        if (!IsOwner) return;
         inputVector = value.Get<Vector2>();
         // Handle movement logic here using inputVector
     }
 
     private void Move()
-    {   if(!IsOwner) return;
+    {   
         audioSource.volume = Mathf.Abs(inputVector.x)*System.Convert.ToSingle(isGrounded); // Adjust volume based on movement and grounded state
+        //if(!IsOwner) return;
         if (inputVector.x > 0)
         {
             gameObject.transform.localScale = new Vector3(1, 1, 1); // Face right
@@ -118,6 +134,11 @@ public class PlayerMovement : NetworkBehaviour
 
     void OnJump(InputValue value)
     {
+        if (!IsOwner){
+           
+            print("Not the owner, skipping jump input.");
+            return;
+        }   
         if (value.isPressed && isGrounded)
         {
             rb.AddForce(new Vector2(0f, 500f), ForceMode2D.Force); // Apply jump force

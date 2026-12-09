@@ -1,7 +1,8 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Unity.Netcode;
 
-public class PlayerAttack : MonoBehaviour
+public class PlayerAttack : NetworkBehaviour
 {
 
     [Header("Animation")]
@@ -19,6 +20,7 @@ public class PlayerAttack : MonoBehaviour
 
     public void Attack()
     {
+        if (!IsOwner) return;
         animator.SetTrigger("Attack");
         if (isEnemyInRange && !animator.GetCurrentAnimatorStateInfo(0).IsName("Flying"))
         {
