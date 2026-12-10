@@ -204,6 +204,7 @@ GameObject:
   - component: {fileID: 8039168655357151496}
   - component: {fileID: 4577785251747558908}
   - component: {fileID: -2571611380820324847}
+  - component: {fileID: -7797271526422025785}
   m_Layer: 3
   m_Name: Player
   m_TagString: Player
@@ -704,6 +705,7 @@ MonoBehaviour:
   jumpSound: {fileID: 8300000, guid: 6b4318e8c46fddf44b9ea7261b120b50, type: 3}
   landSound: {fileID: 8300000, guid: 5325a422cba6d1847970f9a58eae4cb7, type: 3}
   jetSound: {fileID: 8300000, guid: 1e6dba981e784eb48a422a743203ae99, type: 3}
+  playerInput: {fileID: 0}
 --- !u!114 &-2571611380820324847
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -750,6 +752,56 @@ MonoBehaviour:
   SwitchTransformSpaceWhenParented: 0
   Interpolate: 1
   SlerpPosition: 0
+--- !u!114 &-7797271526422025785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 895707048099430593}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8d0727d5ae3244e3b569694d3912374, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.Components.NetworkAnimator
+  ShowTopMostFoldoutHeaderGroup: 1
+  NetworkAnimatorExpanded: 0
+  AuthorityMode: 0
+  m_Animator: {fileID: 7646310890610519828}
+  TransitionStateInfoList:
+  - IsCrossFadeExit: 0
+    Layer: 0
+    OriginatingState: 2081823275
+    DestinationState: 1080829965
+    TransitionDuration: 0
+    TriggerNameHash: 1080829965
+    TransitionIndex: 1
+  - IsCrossFadeExit: 0
+    Layer: 0
+    OriginatingState: 1748754976
+    DestinationState: 1080829965
+    TransitionDuration: 0
+    TriggerNameHash: 1080829965
+    TransitionIndex: 1
+  AnimatorParameterEntries:
+    ParameterEntries:
+    - name: isRunning
+      NameHash: 1239866031
+      Synchronize: 1
+      ParameterType: 4
+    - name: isJumping
+      NameHash: -357477766
+      Synchronize: 1
+      ParameterType: 9
+    - name: isFlying
+      NameHash: -1956876263
+      Synchronize: 1
+      ParameterType: 4
+    - name: Attack
+      NameHash: 1080829965
+      Synchronize: 1
+      ParameterType: 9
+  AnimatorParametersExpanded: 0
 --- !u!1 &6811889963961349081
 GameObject:
   m_ObjectHideFlags: 0
