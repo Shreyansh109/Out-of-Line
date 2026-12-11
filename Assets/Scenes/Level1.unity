@@ -2296,6 +2296,7 @@ GameObject:
   - component: {fileID: 989489054}
   - component: {fileID: 989489053}
   - component: {fileID: 989489057}
+  - component: {fileID: 989489058}
   m_Layer: 5
   m_Name: GameUI
   m_TagString: Untagged
@@ -2410,6 +2411,19 @@ MonoBehaviour:
     m_PositionLeftToRight: 0
     m_PositionTopToBottom: 0
   <Configuration>k__BackingField: {fileID: 11400000, guid: 8f1b4e3792d8446399527749cfb591a2, type: 2}
+--- !u!114 &989489058
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 989489052}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef502cfe6987bd64cbe59307a05543e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseMenuScript
+  pauseMenuUI: {fileID: 1600494699}
 --- !u!1 &1090498477
 GameObject:
   m_ObjectHideFlags: 0
@@ -3178,6 +3192,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1925786500}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1600494699 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6547726495825185417, guid: 046975f1236fae14aa549400c8eeaf94, type: 3}
+  m_PrefabInstance: {fileID: 6173812707772849888}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1624613711
 GameObject:
   m_ObjectHideFlags: 0
@@ -4383,10 +4402,18 @@ PrefabInstance:
     - target: {fileID: 341111265189925723, guid: 046975f1236fae14aa549400c8eeaf94, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
+      objectReference: {fileID: 989489052}
+    - target: {fileID: 341111265189925723, guid: 046975f1236fae14aa549400c8eeaf94, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 3949916006319670230, guid: 046975f1236fae14aa549400c8eeaf94, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
+      objectReference: {fileID: 989489058}
+    - target: {fileID: 3949916006319670230, guid: 046975f1236fae14aa549400c8eeaf94, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Resume
       objectReference: {fileID: 0}
     - target: {fileID: 5029252911433631847, guid: 046975f1236fae14aa549400c8eeaf94, type: 3}
       propertyPath: m_Pivot.x
@@ -4471,6 +4498,10 @@ PrefabInstance:
     - target: {fileID: 5684192374290062386, guid: 046975f1236fae14aa549400c8eeaf94, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
+      objectReference: {fileID: 989489058}
+    - target: {fileID: 5684192374290062386, guid: 046975f1236fae14aa549400c8eeaf94, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: MainMenu
       objectReference: {fileID: 0}
     - target: {fileID: 6547726495825185417, guid: 046975f1236fae14aa549400c8eeaf94, type: 3}
       propertyPath: m_Name
@@ -4478,14 +4509,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6547726495825185417, guid: 046975f1236fae14aa549400c8eeaf94, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7797152200175606625, guid: 046975f1236fae14aa549400c8eeaf94, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 7.0001
+      objectReference: {fileID: 0}
+    - target: {fileID: 7797152200175606625, guid: 046975f1236fae14aa549400c8eeaf94, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -189.44
       objectReference: {fileID: 0}
     - target: {fileID: 9037201330750363452, guid: 046975f1236fae14aa549400c8eeaf94, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
+      objectReference: {fileID: 989489058}
+    - target: {fileID: 9037201330750363452, guid: 046975f1236fae14aa549400c8eeaf94, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Quit
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1149267875004717569, guid: 046975f1236fae14aa549400c8eeaf94, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 046975f1236fae14aa549400c8eeaf94, type: 3}
