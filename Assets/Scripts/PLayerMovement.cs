@@ -43,6 +43,8 @@ public class PlayerMovement : NetworkBehaviour
         jetAction = GetComponent<PlayerInput>().actions["Jet"];
         playerAttack = GetComponentInChildren<PlayerAttack>();
         currentJetFuel = thrustFuel.FuelAmount;
+        audioSource.volume = Mathf.Abs(inputVector.x)*System.Convert.ToSingle(isGrounded)*System.Convert.ToInt32(IsClient); // Adjust volume based on movement and grounded state
+
     }
 
     // Update is called once per frame
@@ -80,9 +82,9 @@ public class PlayerMovement : NetworkBehaviour
     }
 
     private void Move()
-    {   
-        audioSource.volume = Mathf.Abs(inputVector.x)*System.Convert.ToSingle(isGrounded); // Adjust volume based on movement and grounded state
-        //if(!IsOwner) return;
+    {  
+        if(!IsOwner) return; 
+        audioSource.volume = Mathf.Abs(inputVector.x)*System.Convert.ToSingle(isGrounded)*System.Convert.ToInt32(IsClient); // Adjust volume based on movement and grounded state
         if (inputVector.x > 0)
         {
             gameObject.transform.localScale = new Vector3(1, 1, 1); // Face right
