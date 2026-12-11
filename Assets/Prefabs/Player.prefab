@@ -705,7 +705,7 @@ MonoBehaviour:
   jumpSound: {fileID: 8300000, guid: 6b4318e8c46fddf44b9ea7261b120b50, type: 3}
   landSound: {fileID: 8300000, guid: 5325a422cba6d1847970f9a58eae4cb7, type: 3}
   jetSound: {fileID: 8300000, guid: 1e6dba981e784eb48a422a743203ae99, type: 3}
-  playerInput: {fileID: 0}
+  playerInput: {fileID: 7805218715311508933}
 --- !u!114 &-2571611380820324847
 MonoBehaviour:
   m_ObjectHideFlags: 0

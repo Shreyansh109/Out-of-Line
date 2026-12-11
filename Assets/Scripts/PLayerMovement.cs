@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System;
 using Unity.Netcode;
+using Unity.Cinemachine;
 
 public class PlayerMovement : NetworkBehaviour
 {
@@ -71,6 +72,18 @@ public class PlayerMovement : NetworkBehaviour
 
         if (playerInput != null)
             playerInput.enabled = IsOwner;
+
+        if (!IsOwner)
+            return;
+
+        CinemachineCamera cinemachineCamera = FindFirstObjectByType<CinemachineCamera>();
+        if (cinemachineCamera == null)
+        {
+            Debug.LogWarning("No CinemachineCamera found to follow the local player.", this);
+            return;
+        }
+
+        cinemachineCamera.Follow = transform;
     }
 
     void OnMove(InputValue value)
