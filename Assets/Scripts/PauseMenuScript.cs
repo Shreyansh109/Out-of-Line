@@ -7,13 +7,24 @@ public class PauseMenuScript : MonoBehaviour
 
     void Start()
     {
-        // Ensure the pause menu is hidden at the start
+        if (pauseMenuUI != null)
+            pauseMenuUI.SetActive(false);
+    }
+
+    public void BindPauseMenuUI(GameObject menuUI)
+    {
+        pauseMenuUI = menuUI;
         pauseMenuUI.SetActive(false);
     }
-    
 
-    void OnInGameMenu()
+    public void TogglePauseMenu()
     {
+        if (pauseMenuUI == null)
+        {
+            Debug.LogWarning("Pause menu UI has not been assigned.", this);
+            return;
+        }
+
         pauseMenuUI.SetActive(!pauseMenuUI.activeSelf);
     }
 

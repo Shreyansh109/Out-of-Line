@@ -64,6 +64,7 @@ public class PlayerMovement : NetworkBehaviour
     }
 
     [SerializeField] private PlayerInput playerInput;
+    private InputAction pauseMenuAction;
 
     public override void OnNetworkSpawn()
     {
@@ -76,6 +77,45 @@ public class PlayerMovement : NetworkBehaviour
         if (!IsOwner)
             return;
 
+        if (playerInput == null)
+        {
+            Debug.LogError("PlayerInput is required to handle the pause menu.", this);
+            return;
+        }
+
+        pauseMenuAction = playerInput.actions.FindAction("InGameMenu", false);
+        if (pauseMenuAction == null)
+        {
+            Debug.LogError("The Player input actions do not contain an InGameMenu action.", this);
+            return;
+        }
+
+        pauseMenuAction.performed += OnPauseMenuPerformed;
+
+        PauseMenuScript pauseMenu = GetComponent<PauseMenuScript>();
+        if (pauseMenu != null)
+        {
+            Transform[] sceneObjects = FindObjectsByType<Transform>(
+                FindObjectsInactive.Include,
+                FindObjectsSortMode.None);
+            Transform pauseMenuScreen = null;
+
+            foreach (Transform sceneObject in sceneObjects)
+            {
+                if (sceneObject.gameObject.scene.IsValid() &&
+                    sceneObject.name == "InGameMenuBGImg-Screen")
+                {
+                    pauseMenuScreen = sceneObject;
+                    break;
+                }
+            }
+
+            if (pauseMenuScreen == null)
+                Debug.LogWarning("Could not find InGameMenuBGImg-Screen in the loaded scene.", this);
+            else
+                pauseMenu.BindPauseMenuUI(pauseMenuScreen.gameObject);
+        }
+
         CinemachineCamera cinemachineCamera = FindFirstObjectByType<CinemachineCamera>();
         if (cinemachineCamera == null)
         {
@@ -84,6 +124,20 @@ public class PlayerMovement : NetworkBehaviour
         }
 
         cinemachineCamera.Follow = transform;
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        if (pauseMenuAction != null)
+        {
+            pauseMenuAction.performed -= OnPauseMenuPerformed;
+            pauseMenuAction = null;
+        }
+    }
+
+    private void OnPauseMenuPerformed(InputAction.CallbackContext context)
+    {
+        GetComponent<PauseMenuScript>()?.TogglePauseMenu();
     }
 
     void OnMove(InputValue value)
