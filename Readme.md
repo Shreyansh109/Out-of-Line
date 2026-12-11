@@ -1,72 +1,116 @@
 # Out-of-Line
 
-Out-of-Line is a Unity-based 2D action-platformer prototype focused on responsive traversal, precise movement, and combat. Built as a compact metroidvania-inspired gameplay sandbox, it blends platforming, enemy encounters, environmental hazards, and a momentum-driven player controller.
-
-## Overview
-
-This repository contains an early game prototype designed to explore the feel of a fast, skill-based 2D action platformer. The project emphasizes player control and movement readability, with mechanics such as wall interaction, dashing, jumping, melee combat, and projectile attacks forming the core of the play loop.
+Out-of-Line is a 2D action-platformer prototype built in Unity. It explores responsive platforming, jetpack-powered traversal, melee combat, moving and disappearing platforms, environmental hazards, enemy encounters, and networked multiplayer.
 
 ## Features
 
-- Side-scrolling 2D platforming movement
-- Jumping and double-jump support
-- Wall sliding, wall jumping, and vertical traversal
-- Dash movement with momentum-based feel
-- Melee attacks and damage interaction
-- Throwable weapon/projectile system
-- Enemy AI with hit and death states
-- Camera follow and hazard logic
-- Audio effects for movement and impact feedback
-- Unity Input System and URP setup
+- Horizontal player movement with directional animations
+- Ground jumping and in-air jetpack thrust
+- Rechargeable jetpack fuel with an on-screen progress bar
+- Sword attack animations and enemy-range detection
+- Moving and disappearing platform gameplay
+- Bird spawner and projectile/environment effects
+- Main menu, pause menu, restart, and main-menu navigation
+- Unity Netcode for GameObjects host and client actions
+- Unity Input System support for keyboard and gamepad controls
+- Cinemachine camera support and a 2D Universal Render Pipeline setup
+- Movement, landing, jet, and sword audio feedback
 
-## Gameplay Loop
+## Scenes
 
-The prototype centers on moving through a compact level, maintaining control while traversing gaps and vertical space, and fighting enemies in rhythm with movement. Players are encouraged to combine platforming mastery with combat timing to stay in control and handle hazards effectively.
+| Scene | Purpose |
+| --- | --- |
+| `Assets/Scenes/MainMenu.unity` | Start menu and host/client options |
+| `Assets/Scenes/Level1.unity` | Main playable platforming level |
+
+The build uses the main menu as scene index `0` and Level 1 as scene index `1`.
+
+## Controls
+
+The active bindings are defined in `Assets/InputSystem_Actions.inputactions`.
+
+| Action | Keyboard |
+| --- | --- |
+| Move | `A/D` or `Left/Right Arrow` |
+| Jump | `Space` |
+| Jetpack | Hold `J` |
+| Attack | `K` |
+| Pause menu | `Escape` |
+
+The Input Actions asset also contains gamepad, joystick, and XR bindings for supported actions.
+
+## Requirements
+
+- [Unity Hub](https://unity.com/download)
+- Unity **6000.3.13f1** (revision `8c4f11e4fb20`)
+- Windows, macOS, or Linux support for Unity editing
+
+## Getting Started
+
+1. Install Unity Hub and Unity 6000.3.13f1.
+2. Clone the repository:
+
+   ```bash
+   git clone https://github.com/Shreyansh109/Out-of-Line.git
+   cd Out-of-Line
+   ```
+
+3. Open the repository folder in Unity Hub.
+4. Use the Unity Editor to open the project.
+5. Open `Assets/Scenes/MainMenu.unity`.
+6. Press **Play**.
+
+To test Level 1 directly, open `Assets/Scenes/Level1.unity` and press **Play**.
+
+## Multiplayer
+
+The project includes Unity Netcode for GameObjects and exposes host and client buttons from `MainMenuScript`. Multiplayer behavior is implemented in the network player scripts, where input and player actions are restricted to the owning client.
+
+## Project Structure
+
+- `Assets/Scripts/` - movement, combat, menu, platform, spawning, and UI scripts
+- `Assets/Scenes/` - main menu and gameplay scenes
+- `Assets/Prefabs/` - player, bird, platform, and UI prefabs
+- `Assets/MetroidvaniaController/` - controller assets and supporting resources
+- `Assets/Animations/` - animation clips and controller assets
+- `Assets/Audios/` - music and sound effects
+- `Assets/InputSystem_Actions.inputactions` - keyboard and gamepad bindings
+- `Packages/manifest.json` - Unity package dependencies
+- `ProjectSettings/` - editor and build configuration
+- `BuildStore/` - existing standalone build output
+
+## Development Notes
+
+- Jetpack fuel is consumed while active and refills while it is released.
+- Moving platforms use a configurable horizontal or vertical movement range.
+- Disappearing tiles alternate visibility and collider state on a timed cycle.
+- Player movement and combat checks use the local owner in networked play.
+- The repository includes generated Unity folders such as `Library/`, `Temp/`, and `BuildStore/`; these are not authored source folders.
 
 ## Tech Stack
 
 - Unity 6000.3.13f1
-- C# scripting
+- C# and Unity 2D physics
 - Unity Input System
-- Universal Render Pipeline (URP)
-- 2D physics and animation tools
-
-## Project Structure
-
-- `Assets/Scenes/` - playable scenes and test levels
-- `Assets/Scripts/` - gameplay and controller logic
-- `Assets/MetroidvaniaController/` - reusable platformer and combat systems
-- `ProjectSettings/` - Unity project configuration
-- `Packages/manifest.json` - package dependencies
-
-## Getting Started  
-1. Install Unity Hub and Unity 6000.3.13f1 (or a compatible Unity version supported by this project).
-2. Clone the repository.
-3. Open the folder in Unity Hub.
-4. Load the main scene from `Assets/Scenes/`.
-5. Press Play in the Unity editor to test the prototype.
-
-## Controls
-
-The project uses the Unity Input System and includes keyboard/gamepad-ready actions. Typical controls are:
-
-- Move: `A/D` or `Left/Right Arrow`
-- Jump: `Space` or `W/Up Arrow`
-- Attack: configured in the Input Actions asset
-- Throw projectile: configured in the Input Actions asset
+- Unity Netcode for GameObjects
+- Universal Render Pipeline
+- Cinemachine
+- TextMesh Pro
 
 ## Current Status
 
-This project is a functional gameplay prototype and a foundation for a larger action-platformer. It is intended for iteration and expansion with more content, polish, enemy variety, UI, and progression systems.
+Out-of-Line is a playable gameplay prototype. Core movement, jetpack, combat, platform, menu, audio, and multiplayer foundations are implemented, with further polishing and content expansion still possible.
 
-## Roadmap Ideas
+## Roadmap
 
-- Add more enemy types and encounter patterns
-- Expand the level design and vertical traversal routes
-- Introduce checkpoints and health systems
-- Add UI for health, stamina, and combat feedback
-- Implement progression, sound polish, and visual effects
+- Expand enemy types and combat behavior
+- Improve level layout and traversal routes
+- Add health, respawning, and checkpoints
+- Expand UI and combat feedback
+- Add progression and collectible systems
+- Improve multiplayer synchronization and player spawning
+- Add saved settings and more complete audio mixing
 
 ## License
 
-This repository does not currently include a license file. If you plan to distribute or reuse this project publicly, add an appropriate open-source license before publishing.
+No license file is currently included. Do not assume that third-party assets or source code in this repository may be reused outside this project.

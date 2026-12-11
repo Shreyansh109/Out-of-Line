@@ -4,6 +4,12 @@ using UnityEngine.InputSystem;
 public class PauseMenuScript : MonoBehaviour
 {
     [SerializeField] private GameObject pauseMenuUI;
+
+    void Start()
+    {
+        // Ensure the pause menu is hidden at the start
+        pauseMenuUI.SetActive(false);
+    }
     
 
     void OnInGameMenu()
