@@ -41,7 +41,7 @@ public class PlayerAttack : NetworkBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Enemy"))
+        if (other.CompareTag("Enemy") || other.CompareTag("Player"))
         {
             isEnemyInRange = true;
             
@@ -49,7 +49,7 @@ public class PlayerAttack : NetworkBehaviour
     }
     void OnTriggerStay2D(Collider2D other)
     {
-        if (other.CompareTag("Enemy"))
+        if (other.CompareTag("Player") || other.CompareTag("Enemy"))
         {
             isEnemyInRange = true;
         }
@@ -57,7 +57,7 @@ public class PlayerAttack : NetworkBehaviour
 
     void OnTriggerExit2D(Collider2D other)
     {
-        if (other.CompareTag("Enemy"))
+        if (other.CompareTag("Player") || other.CompareTag("Enemy"))
         {
             isEnemyInRange = false;
         }
