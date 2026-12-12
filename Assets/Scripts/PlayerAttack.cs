@@ -24,19 +24,28 @@ public class PlayerAttack : NetworkBehaviour
         animator.SetTrigger("Attack");
         if (isEnemyInRange && !animator.GetCurrentAnimatorStateInfo(0).IsName("Flying"))
         {
-            audioSource.clip =  swordHitSound;
-            audioSource.Play();
-            
+            RequestAttackSoundServerRpc(true);
         }
         else
         {
             if(!animator.GetCurrentAnimatorStateInfo(0).IsName("Flying"))
             {
-                audioSource.clip = swordSwingSound;
-                audioSource.Play();
+                RequestAttackSoundServerRpc(false);
             }
         }
         
+    }
+
+    [Rpc(SendTo.Server)]
+    private void RequestAttackSoundServerRpc(bool hit)
+    {
+        PlayAttackSoundClientRpc(hit);
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void PlayAttackSoundClientRpc(bool hit)
+    {
+        audioSource.PlayOneShot(hit ? swordHitSound : swordSwingSound);
     }
 
     void OnTriggerEnter2D(Collider2D other)

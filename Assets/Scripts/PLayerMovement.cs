@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-using System;
 using Unity.Netcode;
 using Unity.Cinemachine;
 
@@ -33,6 +32,16 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private AudioClip jumpSound;
     [SerializeField] private AudioClip landSound;
     [SerializeField] private AudioClip jetSound;
+    private readonly NetworkVariable<float> replicatedRunVolume = new(
+        0f,
+        NetworkVariableReadPermission.Everyone,
+        NetworkVariableWritePermission.Owner);
+
+    private const int JumpSound = 0;
+    private const int LandSound = 1;
+    private const int JetStartSound = 2;
+    private const int JetStopSound = 3;
+    private bool isJetSoundPlaying;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -44,14 +53,18 @@ public class PlayerMovement : NetworkBehaviour
         jetAction = GetComponent<PlayerInput>().actions["Jet"];
         playerAttack = GetComponentInChildren<PlayerAttack>();
         currentJetFuel = thrustFuel.FuelAmount;
-        audioSource.volume = Mathf.Abs(inputVector.x)*System.Convert.ToSingle(isGrounded)*System.Convert.ToInt32(IsClient); // Adjust volume based on movement and grounded state
+        audioSource.volume = 0f;
 
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (!IsOwner) return;
+        if (!IsOwner)
+        {
+            audioSource.volume = replicatedRunVolume.Value;
+            return;
+        }
         Move();
         //Flying();
         isGrounded = boxCollider.IsTouchingLayers(LayerMask.GetMask("Platform")) || boxCollider.IsTouchingLayers(LayerMask.GetMask("MovingPlatform"));
@@ -151,7 +164,10 @@ public class PlayerMovement : NetworkBehaviour
     private void Move()
     {  
         if(!IsOwner) return; 
-        audioSource.volume = Mathf.Abs(inputVector.x)*System.Convert.ToSingle(isGrounded)*System.Convert.ToInt32(IsClient); // Adjust volume based on movement and grounded state
+        float runVolume = Mathf.Abs(inputVector.x) * (isGrounded ? 1f : 0f);
+        audioSource.volume = runVolume;
+        if (!Mathf.Approximately(replicatedRunVolume.Value, runVolume))
+            replicatedRunVolume.Value = runVolume;
         if (inputVector.x > 0)
         {
             gameObject.transform.localScale = new Vector3(1, 1, 1); // Face right
@@ -180,11 +196,10 @@ public class PlayerMovement : NetworkBehaviour
             animator.SetBool("isFlying", true);
             rb.AddForce(new Vector2(0f, flyForce), ForceMode2D.Impulse); // Apply upward force for flying
             UseFuel(); // Decrease fuel level when flying
-            if (!audioSourceSFX.isPlaying)
+            if (!isJetSoundPlaying)
             {
-                audioSourceSFX.clip = jetSound; // Play jet sound effect
-                audioSourceSFX.volume = 0.3f; // Set volume for jet sound effect
-                audioSourceSFX.Play();
+                isJetSoundPlaying = true;
+                RequestSoundServerRpc(JetStartSound);
             }
         }
         else if(!jetAction.IsPressed() || currentJetFuel <= 0f)
@@ -192,13 +207,48 @@ public class PlayerMovement : NetworkBehaviour
             jetSmoke.Stop();
             RefillFuel(); // Refill fuel when not flying
             animator.SetBool("isFlying", false);
-            if (audioSourceSFX.clip == jetSound && audioSourceSFX.isPlaying)
+            if (isJetSoundPlaying)
             {
-                audioSourceSFX.Stop(); // Stop jet sound effect when not flying
-                audioSourceSFX.volume = 1f; // Reset volume for other sound effects
+                isJetSoundPlaying = false;
+                RequestSoundServerRpc(JetStopSound);
             }
         }
 
+    }
+
+    [Rpc(SendTo.Server)]
+    private void RequestSoundServerRpc(int soundId)
+    {
+        PlaySoundClientRpc(soundId);
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void PlaySoundClientRpc(int soundId)
+    {
+        switch (soundId)
+        {
+            case JumpSound:
+                audioSourceSFX.PlayOneShot(jumpSound);
+                break;
+            case LandSound:
+                audioSourceSFX.PlayOneShot(landSound);
+                break;
+            case JetStartSound:
+                audioSourceSFX.clip = jetSound;
+                audioSourceSFX.loop = true;
+                audioSourceSFX.volume = 0.3f;
+                audioSourceSFX.Play();
+                break;
+            case JetStopSound:
+                if (audioSourceSFX.clip == jetSound)
+                {
+                    audioSourceSFX.Stop();
+                    audioSourceSFX.clip = null;
+                    audioSourceSFX.loop = false;
+                    audioSourceSFX.volume = 1f;
+                }
+                break;
+        }
     }
 
     void OnJump(InputValue value)
@@ -212,8 +262,7 @@ public class PlayerMovement : NetworkBehaviour
         {
             rb.AddForce(new Vector2(0f, 500f), ForceMode2D.Force); // Apply jump force
             animator.SetTrigger("isJumping");
-            audioSourceSFX.clip = jumpSound; // Play jump sound effect
-            audioSourceSFX.Play();
+            RequestSoundServerRpc(JumpSound);
             isJumping = true;
         }
     }
@@ -224,8 +273,7 @@ public class PlayerMovement : NetworkBehaviour
         isGrounded = boxCollider.IsTouchingLayers(LayerMask.GetMask("Platform")) || boxCollider.IsTouchingLayers(LayerMask.GetMask("MovingPlatform"));
         if ((LayerMask.LayerToName(collision.gameObject.layer) == "Platform" || LayerMask.LayerToName(collision.gameObject.layer) == "MovingPlatform") && isJumping)
         {
-            audioSourceSFX.clip = landSound; // Play land sound effect
-            audioSourceSFX.Play();
+            RequestSoundServerRpc(LandSound);
             isJumping = false;
         }
         if (LayerMask.LayerToName(collision.gameObject.layer) == "MovingPlatform" && isGrounded)
