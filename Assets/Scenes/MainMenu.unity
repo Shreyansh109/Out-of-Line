@@ -207,10 +207,10 @@ RectTransform:
   - {fileID: 714657474}
   m_Father: {fileID: 1338259882}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 93.9047, y: 30}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 151, y: -37}
+  m_SizeDelta: {x: 93.90469, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &279691156
 MonoBehaviour:
@@ -449,10 +449,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 279691155}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000015258789, y: 0}
-  m_SizeDelta: {x: 0.0000076294, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.000025987625, y: 0.000022888184}
+  m_SizeDelta: {x: 94.00001, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &714657475
 MonoBehaviour:
@@ -588,10 +588,10 @@ RectTransform:
   - {fileID: 991505397}
   m_Father: {fileID: 1338259882}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 93.9047, y: 30}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: -36.99999}
+  m_SizeDelta: {x: 93.90469, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &873117504
 MonoBehaviour:
@@ -709,10 +709,10 @@ RectTransform:
   - {fileID: 1035797406}
   m_Father: {fileID: 1338259882}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 93.9047, y: 30}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: -151, y: -37}
+  m_SizeDelta: {x: 93.90469, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &942721182
 MonoBehaviour:
@@ -840,10 +840,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 873117503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000015258789, y: 0}
-  m_SizeDelta: {x: 0.0000076294, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.000025987625, y: -0.000024795532}
+  m_SizeDelta: {x: 94.00001, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &991505398
 MonoBehaviour:
@@ -979,10 +979,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 942721181}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000015258789, y: 0}
-  m_SizeDelta: {x: 0.0000076294, y: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0.000025987625, y: 0.0000076293945}
+  m_SizeDelta: {x: 94.00001, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1035797407
 MonoBehaviour:
@@ -1096,7 +1096,6 @@ GameObject:
   - component: {fileID: 1338259885}
   - component: {fileID: 1338259884}
   - component: {fileID: 1338259883}
-  - component: {fileID: 1338259886}
   - component: {fileID: 1338259887}
   m_Layer: 5
   m_Name: Canvas
@@ -1190,32 +1189,6 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
---- !u!114 &1338259886
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1338259881}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
-  m_Padding:
-    m_Left: 0
-    m_Right: 0
-    m_Top: 0
-    m_Bottom: 0
-  m_ChildAlignment: 4
-  m_Spacing: -248.02
-  m_ChildForceExpandWidth: 1
-  m_ChildForceExpandHeight: 1
-  m_ChildControlWidth: 0
-  m_ChildControlHeight: 0
-  m_ChildScaleWidth: 0
-  m_ChildScaleHeight: 0
-  m_ReverseArrangement: 0
 --- !u!114 &1338259887
 MonoBehaviour:
   m_ObjectHideFlags: 0
