@@ -192,7 +192,6 @@ public class PlayerMovement : NetworkBehaviour
         if (jetAction.IsPressed() && rb.linearVelocity.y < maxFlySpeed && currentJetFuel > 0f)
         {
             //print("Jetpack: " + isJetActive);
-            jetSmoke.Play();
             animator.SetBool("isFlying", true);
             rb.AddForce(new Vector2(0f, flyForce), ForceMode2D.Impulse); // Apply upward force for flying
             UseFuel(); // Decrease fuel level when flying
@@ -204,7 +203,6 @@ public class PlayerMovement : NetworkBehaviour
         }
         else if(!jetAction.IsPressed() || currentJetFuel <= 0f)
         {
-            jetSmoke.Stop();
             RefillFuel(); // Refill fuel when not flying
             animator.SetBool("isFlying", false);
             if (isJetSoundPlaying)
@@ -234,12 +232,14 @@ public class PlayerMovement : NetworkBehaviour
                 audioSourceSFX.PlayOneShot(landSound);
                 break;
             case JetStartSound:
+                jetSmoke.Play();
                 audioSourceSFX.clip = jetSound;
                 audioSourceSFX.loop = true;
                 audioSourceSFX.volume = 0.3f;
                 audioSourceSFX.Play();
                 break;
             case JetStopSound:
+                jetSmoke.Stop();
                 if (audioSourceSFX.clip == jetSound)
                 {
                     audioSourceSFX.Stop();
