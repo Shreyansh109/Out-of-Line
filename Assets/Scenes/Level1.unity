@@ -621,7 +621,7 @@ GameObject:
   - component: {fileID: 259786597}
   - component: {fileID: 259786599}
   - component: {fileID: 259786598}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: TowerBig (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1483,7 +1483,7 @@ GameObject:
   - component: {fileID: 519939873}
   - component: {fileID: 519939875}
   - component: {fileID: 519939874}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: TowerBig (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2435,7 +2435,7 @@ GameObject:
   - component: {fileID: 1090498479}
   - component: {fileID: 1090498478}
   - component: {fileID: 1090498480}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: TowerBig
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2668,7 +2668,7 @@ GameObject:
   - component: {fileID: 1152630241}
   - component: {fileID: 1152630243}
   - component: {fileID: 1152630242}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: Tower (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2930,7 +2930,7 @@ GameObject:
   - component: {fileID: 1412586607}
   - component: {fileID: 1412586606}
   - component: {fileID: 1412586608}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: Tower
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3570,7 +3570,7 @@ GameObject:
   - component: {fileID: 1853603594}
   - component: {fileID: 1853603596}
   - component: {fileID: 1853603595}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: TowerBig (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

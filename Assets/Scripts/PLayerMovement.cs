@@ -67,7 +67,11 @@ public class PlayerMovement : NetworkBehaviour
         }
         Move();
         //Flying();
-        isGrounded = boxCollider.IsTouchingLayers(LayerMask.GetMask("Platform")) || boxCollider.IsTouchingLayers(LayerMask.GetMask("MovingPlatform"));
+        isGrounded = (
+                        boxCollider.IsTouchingLayers(LayerMask.GetMask("Platform")) ||
+                        boxCollider.IsTouchingLayers(LayerMask.GetMask("MovingPlatform")) ||
+                        boxCollider.IsTouchingLayers(LayerMask.GetMask("Tower"))
+                    );
     }
 
     void FixedUpdate()
