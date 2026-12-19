@@ -1,60 +1,56 @@
 using UnityEngine;
+using System;
 
 public class EnemyScript : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed = 2f;
-
-    [Header("References")]
-    [SerializeField] private BoxCollider2D towerCollider;
-
-    private Rigidbody2D rb;
-
-    private bool hasFlownAtTower;
-    private Transform target;
-
-    private void Awake()
+    private Rigidbody2D enemyRb;
+    private BoxCollider2D boxCollider;
+    private GameObject[] players;
+    private bool isTouchingTower;
+    private void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
+        enemyRb = GetComponent<Rigidbody2D>();
+        boxCollider = GetComponent<BoxCollider2D>();
+        players = GameObject.FindGameObjectsWithTag("Player");
     }
 
     private void Update()
     {
-        if (target == null)
-            ChooseRandomPlayer();
+        isTouchingTower = boxCollider.IsTouchingLayers(LayerMask.GetMask("Tower"));
+        if (players.Length > 0 && !isTouchingTower)
+        {
+            Chase();
+        }
     }
 
-    private void FixedUpdate()
+    private GameObject GetClosestPlayer()
     {
-        if (target != null)
+        GameObject closestPlayer = null;
+        float closestDistance = Mathf.Infinity;
+
+        foreach (GameObject player in players)
         {
-            Vector2 direction = (target.position - transform.position).normalized;
-            rb.linearVelocity = new Vector2(direction.x * moveSpeed, rb.linearVelocity.y);
+            float distance = Vector2.Distance(transform.position, player.transform.position);
+            if (distance < closestDistance)
+            {
+                closestDistance = distance;
+                closestPlayer = player;
+            }
         }
 
-        EnemyFly();
+        return closestPlayer;
     }
 
-    private void ChooseRandomPlayer()
+    private void Chase()
     {
-        GameObject[] players = GameObject.FindGameObjectsWithTag("Player");
-        if (players.Length == 0)
-            return;
-
-        target = players[Random.Range(0, players.Length)].transform;
+        // Implement logic to change direction of the enemy
+        int direction;
+        GameObject closestPlayer = GetClosestPlayer();
+        if (closestPlayer != null)
+        {
+            direction = Math.Sign(closestPlayer.transform.position.x - transform.position.x);
+            enemyRb.AddForce(new Vector2(direction * 10f, 0f), ForceMode2D.Force);
+        }
     }
 
-    private void EnemyFly()
-    {
-        bool isTouchingTower = towerCollider.IsTouchingLayers(LayerMask.GetMask("Tower"));
-        bool playerIsAbove = target != null && target.position.y > transform.position.y;
-
-        if (!isTouchingTower || !playerIsAbove)
-            hasFlownAtTower = false;
-
-        if (!isTouchingTower || !playerIsAbove || hasFlownAtTower)
-            return;
-
-        rb.AddForce(new Vector2(0f, 8f), ForceMode2D.Impulse);
-        hasFlownAtTower = true;
-    }
 }
