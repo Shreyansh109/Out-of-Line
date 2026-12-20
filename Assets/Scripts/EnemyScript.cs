@@ -87,4 +87,18 @@ public class EnemyScript : MonoBehaviour
         print(players.Length);
     }
 
+    void OnCollisionStay2D(Collision2D collision)
+    {
+        StuckPreventor(collision);
+    }
+
+    private void StuckPreventor(Collision2D collision)
+    {
+        if(LayerMask.LayerToName(collision.gameObject.layer) == "Tower" && Physics2D.Distance(boxCollider, collision.gameObject.GetComponent<EdgeCollider2D>()).isOverlapped)
+        {
+            int direction = Math.Sign(transform.position.x - collision.transform.position.x);
+            gameObject.transform.Translate(0.01f * direction, 0, 0);
+        }  
+    }
+
 }
