@@ -7,6 +7,7 @@ public class EnemyScript : MonoBehaviour
     private BoxCollider2D boxCollider;
     private GameObject[] players;
     private bool isTouchingTower;
+    private bool isTouchingPlatform;
     private void Start()
     {
         enemyRb = GetComponent<Rigidbody2D>();
@@ -16,7 +17,12 @@ public class EnemyScript : MonoBehaviour
 
     private void Update()
     {
+        isTouchingPlatform = boxCollider.IsTouchingLayers(LayerMask.GetMask("Platform"));
         isTouchingTower = boxCollider.IsTouchingLayers(LayerMask.GetMask("Tower"));
+        if (isTouchingPlatform)
+        {
+            enemyRb.gravityScale = 0f;
+        }
         if (players.Length > 0 && !isTouchingTower)
         {
             Chase();

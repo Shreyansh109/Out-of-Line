@@ -353,7 +353,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &115633181
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1434,7 +1434,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.25, y: 11.88, z: -10}
+  m_LocalPosition: {x: 12.25, y: -0.8199997, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1627,6 +1627,7 @@ GameObject:
   - component: {fileID: 548650467}
   - component: {fileID: 548650469}
   - component: {fileID: 548650468}
+  - component: {fileID: 548650470}
   m_Layer: 6
   m_Name: Ground
   m_TagString: Untagged
@@ -1754,6 +1755,33 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!50 &548650470
+Rigidbody2D:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 548650466}
+  m_BodyType: 1
+  m_Simulated: 1
+  m_UseFullKinematicContacts: 0
+  m_UseAutoMass: 0
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_GravityScale: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_Interpolate: 0
+  m_SleepingMode: 1
+  m_CollisionDetection: 1
+  m_Constraints: 7
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -2755,7 +2783,7 @@ Transform:
   m_GameObject: {fileID: 1409908879}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.25, y: 11.88, z: -10}
+  m_LocalPosition: {x: 12.25, y: -0.82, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3072,7 +3100,7 @@ GameObject:
   - component: {fileID: 1614261454}
   - component: {fileID: 1614261453}
   - component: {fileID: 1614261457}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Enemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3220,7 +3248,7 @@ Transform:
   m_GameObject: {fileID: 1614261452}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 13.21, y: -3.184, z: 0}
+  m_LocalPosition: {x: 11.14, y: -1.37, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3233,7 +3261,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1614261452}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d51a4e2f1d2769c41991578ad2e310a3, type: 3}
   m_Name: 
@@ -3755,6 +3783,10 @@ PrefabInstance:
     - target: {fileID: 5445042207625003227, guid: 8163f4f378dc9054a87581e9cbabf7a8, type: 3}
       propertyPath: m_Name
       value: DisappearingCyclePlatform (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5445042207625003227, guid: 8163f4f378dc9054a87581e9cbabf7a8, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5966943413849479266, guid: 8163f4f378dc9054a87581e9cbabf7a8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -4386,6 +4418,10 @@ PrefabInstance:
     - target: {fileID: 5445042207625003227, guid: 8163f4f378dc9054a87581e9cbabf7a8, type: 3}
       propertyPath: m_Name
       value: DisappearingCyclePlatform
+      objectReference: {fileID: 0}
+    - target: {fileID: 5445042207625003227, guid: 8163f4f378dc9054a87581e9cbabf7a8, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5966943413849479266, guid: 8163f4f378dc9054a87581e9cbabf7a8, type: 3}
       propertyPath: m_LocalPosition.x
