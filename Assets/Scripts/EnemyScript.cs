@@ -3,34 +3,39 @@ using System;
 
 public class EnemyScript : MonoBehaviour
 {
+    //----Components----
     private Rigidbody2D enemyRb;
     private BoxCollider2D boxCollider;
     private GameObject[] players;
-    private bool isTouchingTower;
-    private bool isTouchingPlatform;
+
+    //----Variables----
+    private bool isTouchingTower = false;
+    private float movingForce = 60f;
+    
     private void Start()
     {
         enemyRb = GetComponent<Rigidbody2D>();
         boxCollider = GetComponent<BoxCollider2D>();
-        players = GameObject.FindGameObjectsWithTag("Player");
+        print(boxCollider);
     }
 
     private void Update()
     {
-        isTouchingPlatform = boxCollider.IsTouchingLayers(LayerMask.GetMask("Platform"));
         isTouchingTower = boxCollider.IsTouchingLayers(LayerMask.GetMask("Tower"));
-        if (isTouchingPlatform)
-        {
-            enemyRb.gravityScale = 0f;
-        }
+        //isTouchingPlatform = boxCollider.IsTouchingLayers(LayerMask.GetMask("Platform"));
         if (players.Length > 0 && !isTouchingTower)
         {
             Chase();
         }
     }
 
+
     private GameObject GetClosestPlayer()
     {
+        if (players.Length == 0)
+        {
+            return null;
+        }
         GameObject closestPlayer = null;
         float closestDistance = Mathf.Infinity;
 
@@ -50,13 +55,36 @@ public class EnemyScript : MonoBehaviour
     private void Chase()
     {
         // Implement logic to change direction of the enemy
+        print("Chasing player");
         int direction;
         GameObject closestPlayer = GetClosestPlayer();
         if (closestPlayer != null)
         {
             direction = Math.Sign(closestPlayer.transform.position.x - transform.position.x);
-            enemyRb.AddForce(new Vector2(direction * 10f, 0f), ForceMode2D.Force);
+            enemyRb.AddForce(new Vector2(direction * movingForce, 0f), ForceMode2D.Force);
         }
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            movingForce = 0f; // Stop moving when colliding with a player
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            movingForce = 60f; // Resume moving when no longer colliding with a player
+        }
+    }
+
+    public void GetPlayers()
+    {
+        players = GameObject.FindGameObjectsWithTag("Player");
+        print(players.Length);
     }
 
 }
