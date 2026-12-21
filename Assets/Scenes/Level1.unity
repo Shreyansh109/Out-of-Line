@@ -1302,6 +1302,102 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 376155590}
   m_CullTransparentMesh: 1
+--- !u!1 &400625137
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 400625139}
+  - component: {fileID: 400625138}
+  m_Layer: 11
+  m_Name: EnemyPath
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!68 &400625138
+EdgeCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 400625137}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_EdgeRadius: 0
+  m_Points:
+  - {x: -9.1234045, y: 5.552949}
+  - {x: -8.243425, y: 5.712491}
+  - {x: -7.1668453, y: 5.5181193}
+  - {x: -7.154799, y: -4.32462}
+  - {x: 4.088313, y: -4.4123816}
+  - {x: 4.094049, y: 1.7270426}
+  - {x: 4.7475767, y: 1.7627069}
+  - {x: 4.7258577, y: -0.5234443}
+  - {x: 7.3598027, y: -0.5239905}
+  - {x: 7.3152037, y: 3.623711}
+  - {x: 7.695496, y: 3.6272604}
+  - {x: 7.740088, y: 1.4652454}
+  - {x: 9.373545, y: 1.4622623}
+  - {x: 9.333115, y: 3.6498456}
+  - {x: 10.031339, y: 3.672546}
+  - {x: 10.001871, y: -4.353579}
+  - {x: 25.165485, y: -4.5258822}
+  - {x: 25.168713, y: 11.023139}
+  - {x: 25.618284, y: 11.3721485}
+  - {x: 26.650984, y: 11.370206}
+  - {x: 27.356644, y: 10.989892}
+  - {x: 27.386364, y: 4.6511984}
+  - {x: 35.2944, y: 4.623017}
+  m_AdjacentStartPoint: {x: 0, y: 0}
+  m_AdjacentEndPoint: {x: 0, y: 0}
+  m_UseAdjacentStartPoint: 0
+  m_UseAdjacentEndPoint: 0
+--- !u!4 &400625139
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 400625137}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1384,7 +1480,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 1, g: 1, b: 1, a: 0}
+  m_BackGroundColor: {r: 1, g: 1, b: 1, a: 1}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -2679,9 +2775,10 @@ GameObject:
   - component: {fileID: 1318813253}
   - component: {fileID: 1318813257}
   - component: {fileID: 1318813258}
+  - component: {fileID: 1318813259}
   m_Layer: 10
   m_Name: Enemy
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2720,17 +2817,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.016658306, y: 0}
+  m_Offset: {x: 0.43787956, y: 0.21704149}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 3, y: 2.25}
+    oldSize: {x: 2.8, y: 2.6}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.5673819, y: 2.25}
+  m_Size: {x: 0.8751335, y: 1.815917}
   m_EdgeRadius: 0
 --- !u!50 &1318813254
 Rigidbody2D:
@@ -2808,7 +2905,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: ed135c8fb7182db41bd20d60f855eccc, type: 3}
+  m_Sprite: {fileID: 712035800519618848, guid: 7031afc49950dbd4e8218d3233c2638f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2827,7 +2924,7 @@ Transform:
   m_GameObject: {fileID: 1318813252}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 13.72153, y: -1.69, z: 0}
+  m_LocalPosition: {x: 13.72153, y: -3.26, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2879,8 +2976,45 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Radius: 1.5
+  m_Offset: {x: 1.1181033, y: -0.12051636}
+  m_Radius: 0.41682887
+--- !u!70 &1318813259
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1318813252}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.460754, y: 1.3913084}
+  m_Size: {x: 1.1196119, y: 0.30648807}
+  m_Direction: 1
 --- !u!1 &1409908879
 GameObject:
   m_ObjectHideFlags: 0
@@ -3083,7 +3217,7 @@ Transform:
   m_GameObject: {fileID: 1412586605}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 8.61646, y: -1.3413299, z: 0}
+  m_LocalPosition: {x: 9.52, y: -1.3413299, z: 0}
   m_LocalScale: {x: 1.8125, y: 1.8125, z: 1.8125}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -4645,3 +4779,4 @@ SceneRoots:
   - {fileID: 80395048}
   - {fileID: 115633182}
   - {fileID: 1318813256}
+  - {fileID: 400625139}

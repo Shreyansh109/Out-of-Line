@@ -1,31 +1,41 @@
 using UnityEngine;
 using System;
+using System.Runtime.CompilerServices;
 
 public class EnemyScript : MonoBehaviour
 {
     //----Components----
     private Rigidbody2D enemyRb;
     private BoxCollider2D boxCollider;
+    private CircleCollider2D circleCollider;
+    private CapsuleCollider2D capsuleCollider;
     private GameObject[] players;
 
     //----Variables----
     private bool isTouchingTower = false;
+    private bool isTowerInFront = false;
+    private bool isUpwardPath = false;
     private float movingForce = 60f;
     
     private void Start()
     {
         enemyRb = GetComponent<Rigidbody2D>();
         boxCollider = GetComponent<BoxCollider2D>();
-        print(boxCollider);
+        circleCollider = GetComponent<CircleCollider2D>();
+        capsuleCollider = GetComponent<CapsuleCollider2D>();
     }
 
     private void Update()
     {
         isTouchingTower = boxCollider.IsTouchingLayers(LayerMask.GetMask("Tower"));
+        isTowerInFront = circleCollider.IsTouchingLayers(LayerMask.GetMask("Tower"));
+        isUpwardPath = capsuleCollider.IsTouchingLayers(LayerMask.GetMask("Path"));
         //isTouchingPlatform = boxCollider.IsTouchingLayers(LayerMask.GetMask("Platform"));
-        if (players.Length > 0 && !isTouchingTower)
+        if (players.Length > 0)
         {
             Chase();
+            Climb();
+            
         }
     }
 
@@ -55,7 +65,7 @@ public class EnemyScript : MonoBehaviour
     private void Chase()
     {
         // Implement logic to change direction of the enemy
-        print("Chasing player");
+        if(isTouchingTower) return;
         int direction;
         GameObject closestPlayer = GetClosestPlayer();
         if (closestPlayer != null)
@@ -99,6 +109,13 @@ public class EnemyScript : MonoBehaviour
             int direction = Math.Sign(transform.position.x - collision.transform.position.x);
             gameObject.transform.Translate(0.01f * direction, 0, 0);
         }  
+    }
+
+    private void Climb()
+    {
+        if(!isTouchingTower) return;
+        print("Climbing");
+        enemyRb.AddForce(new Vector2(0f, 8f*Convert.ToInt32(isUpwardPath)), ForceMode2D.Impulse);
     }
 
 }
