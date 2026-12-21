@@ -70,8 +70,9 @@ public class EnemyScript : MonoBehaviour
         GameObject closestPlayer = GetClosestPlayer();
         if (closestPlayer != null)
         {
-            direction = Math.Sign(closestPlayer.transform.position.x - transform.position.x);
+            direction = Math.Sign(closestPlayer.transform.position.x - transform.position.x); //-ve for left and +ve for right
             enemyRb.AddForce(new Vector2(direction * movingForce, 0f), ForceMode2D.Force);
+            gameObject.transform.localScale = direction > 0 ? new Vector2(1, 1) : new Vector2(-1, 1);
         }
     }
 
@@ -81,6 +82,11 @@ public class EnemyScript : MonoBehaviour
         {
             movingForce = 0f; // Stop moving when colliding with a player
         }
+
+        if (isTowerInFront && LayerMask.LayerToName(other.gameObject.layer) == "Tower")
+        {
+            movingForce = 50f;
+        }
     }
 
     private void OnTriggerExit2D(Collider2D other)
@@ -88,6 +94,12 @@ public class EnemyScript : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             movingForce = 60f; // Resume moving when no longer colliding with a player
+        }
+
+        
+        if (!isTowerInFront ) //&& LayerMask.LayerToName(other.gameObject.layer) == "Tower"
+        {
+            movingForce = 60f;
         }
     }
 
@@ -107,15 +119,16 @@ public class EnemyScript : MonoBehaviour
         if(LayerMask.LayerToName(collision.gameObject.layer) == "Tower" && Physics2D.Distance(boxCollider, collision.gameObject.GetComponent<EdgeCollider2D>()).isOverlapped)
         {
             int direction = Math.Sign(transform.position.x - collision.transform.position.x);
-            gameObject.transform.Translate(0.01f * direction, 0, 0);
+            gameObject.transform.Translate(0.01f * direction, 0.1f, 0);
         }  
     }
 
     private void Climb()
     {
-        if(!isTouchingTower) return;
+        if(!isTowerInFront) return;
         print("Climbing");
-        enemyRb.AddForce(new Vector2(0f, 8f*Convert.ToInt32(isUpwardPath)), ForceMode2D.Impulse);
+        enemyRb.AddForce(new Vector2(0f, 150f*Convert.ToInt32(isUpwardPath)), ForceMode2D.Force);
+        //if(isTouchingTower) enemyRb.AddForce(new Vector2(0f, 50f), ForceMode2D.Force);
     }
 
 }
