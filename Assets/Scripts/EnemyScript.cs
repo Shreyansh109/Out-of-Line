@@ -24,6 +24,7 @@ public class EnemyScript : MonoBehaviour
         boxCollider = GetComponent<BoxCollider2D>();
         circleCollider = GetComponent<CircleCollider2D>();
         capsuleCollider = GetComponent<CapsuleCollider2D>();
+        enemyAnimator = GetComponent<Animator>();
     }
 
     private void Update()
@@ -66,7 +67,11 @@ public class EnemyScript : MonoBehaviour
     private void Chase()
     {
         // Implement logic to change direction of the enemy
-        if(isTouchingTower) return;
+        if (isTouchingTower)
+        {
+            enemyAnimator.SetBool("isRunning",false);
+            return;
+        }
         int direction;
         GameObject closestPlayer = GetClosestPlayer();
         if (closestPlayer != null)
@@ -75,6 +80,10 @@ public class EnemyScript : MonoBehaviour
             enemyRb.AddForce(new Vector2(direction * movingForce, 0f), ForceMode2D.Force);
             gameObject.transform.localScale = direction > 0 ? new Vector2(1, 1) : new Vector2(-1, 1);
         }
+        else
+        {
+            enemyAnimator.SetBool("isRunning",false);
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -82,11 +91,21 @@ public class EnemyScript : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             movingForce = 0f; // Stop moving when colliding with a player
+            enemyAnimator.SetBool("isRunning", false);
         }
 
-        if (isTowerInFront && LayerMask.LayerToName(other.gameObject.layer) == "Tower")
+        if (isTowerInFront)
         {
             movingForce = 50f;
+        }
+    }
+
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            movingForce = 0f; // Stop moving when colliding with a player
+            enemyAnimator.SetBool("isRunning", false);
         }
     }
 
@@ -95,6 +114,7 @@ public class EnemyScript : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             movingForce = 60f; // Resume moving when no longer colliding with a player
+            enemyAnimator.SetBool("isRunning", true);
         }
 
         
