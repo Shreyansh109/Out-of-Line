@@ -9,6 +9,7 @@ public class EnemyScript : MonoBehaviour
     private BoxCollider2D boxCollider;
     private CircleCollider2D circleCollider;
     private CapsuleCollider2D capsuleCollider;
+    private Animator enemyAnimator;
     private GameObject[] players;
 
     //----Variables----
@@ -125,7 +126,7 @@ public class EnemyScript : MonoBehaviour
 
     private void Climb()
     {
-        if(!isTowerInFront) return;
+        //if(!isTowerInFront) return;
         print("Climbing");
         enemyRb.AddForce(new Vector2(0f, 150f*Convert.ToInt32(isUpwardPath)), ForceMode2D.Force);
         //if(isTouchingTower) enemyRb.AddForce(new Vector2(0f, 50f), ForceMode2D.Force);
