@@ -17,6 +17,7 @@ public class EnemyScript : MonoBehaviour
     private bool isTowerInFront = false;
     private bool isUpwardPath = false;
     private float movingForce = 60f;
+    private GameObject closestPlayer = null;
     
     private void Start()
     {
@@ -42,13 +43,12 @@ public class EnemyScript : MonoBehaviour
     }
 
 
-    private GameObject GetClosestPlayer()
+    private GameObject FindClosestPlayer()
     {
         if (players.Length == 0)
         {
             return null;
         }
-        GameObject closestPlayer = null;
         float closestDistance = Mathf.Infinity;
 
         foreach (GameObject player in players)
@@ -64,6 +64,11 @@ public class EnemyScript : MonoBehaviour
         return closestPlayer;
     }
 
+    public GameObject GetClosestPlayer()
+    {
+        return closestPlayer;
+    }
+
     private void Chase()
     {
         // Implement logic to change direction of the enemy
@@ -73,7 +78,7 @@ public class EnemyScript : MonoBehaviour
             return;
         }
         int direction;
-        GameObject closestPlayer = GetClosestPlayer();
+        GameObject closestPlayer = FindClosestPlayer();
         if (closestPlayer != null)
         {
             direction = Math.Sign(closestPlayer.transform.position.x - transform.position.x); //-ve for left and +ve for right
