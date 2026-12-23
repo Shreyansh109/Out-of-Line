@@ -31,7 +31,7 @@ public class EnemyScript : MonoBehaviour
     {
         isTouchingTower = boxCollider.IsTouchingLayers(LayerMask.GetMask("Tower"));
         isTowerInFront = circleCollider.IsTouchingLayers(LayerMask.GetMask("Tower"));
-        isUpwardPath = capsuleCollider.IsTouchingLayers(LayerMask.GetMask("Path"));
+        isUpwardPath = capsuleCollider.IsTouchingLayers(LayerMask.GetMask("GroundedPath"));
         //isTouchingPlatform = boxCollider.IsTouchingLayers(LayerMask.GetMask("Platform"));
         if (players.Length > 0)
         {

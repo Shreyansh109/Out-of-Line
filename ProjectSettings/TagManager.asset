@@ -17,7 +17,7 @@ TagManager:
   - MovingPlatform
   - Tower
   - Enemy
-  - Path
+  - GroundedPath
   - 
   - 
   - 
