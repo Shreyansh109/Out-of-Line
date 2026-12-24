@@ -30,14 +30,28 @@ public class EnemyFly : MonoBehaviour
 
         if(!enemyScript.GetClosestPlayer().GetComponent<BoxCollider2D>().IsTouchingLayers(LayerMask.GetMask("InAirPlatform"))) return;
 
+        gameObject.transform.position = ;
+
 
     }
 
-    private void TeleportDirection()
+    private int TeleportDirection()
     {
+        //player info
         GameObject closestPlayer = enemyScript.GetClosestPlayer(); //get which player we want to reach
         Vector2 closestPlayerPosition = closestPlayer.transform.position;
+        
+        //platform info
         closestPlatform = FindClosestInAirPlatfrom(closestPlayerPosition); //get platform where we want to teleport
+
+        if (closestPlatform.transform.position.x > closestPlayerPosition.x)
+        {
+            return 1;
+        }
+        else
+        {
+            return -1;
+        }
     }
 
     private GameObject FindClosestInAirPlatfrom(Vector2 position)

@@ -18,8 +18,8 @@ TagManager:
   - Tower
   - Enemy
   - GroundedPath
-  - 
-  - 
+  - FlyPath
+  - InAirPlatform
   - 
   - 
   - 
