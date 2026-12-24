@@ -21,7 +21,7 @@ public class EnemyFly : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        TeleportToPlayer();
     }
 
     private void TeleportToPlayer()
@@ -30,7 +30,7 @@ public class EnemyFly : MonoBehaviour
 
         if(!enemyScript.GetClosestPlayer().GetComponent<BoxCollider2D>().IsTouchingLayers(LayerMask.GetMask("InAirPlatform"))) return;
 
-        gameObject.transform.position = ;
+        gameObject.transform.position = new Vector2(enemyScript.GetClosestPlayer().transform.position.x + (TeleportDirection()*2), enemyScript.GetClosestPlayer().transform.position.y);
 
 
     }
