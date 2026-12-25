@@ -856,7 +856,7 @@ GameObject:
   - component: {fileID: 290527939}
   - component: {fileID: 290527941}
   - component: {fileID: 290527940}
-  m_Layer: 6
+  m_Layer: 13
   m_Name: Platform (1)
   m_TagString: InAirPlatform
   m_Icon: {fileID: 0}
