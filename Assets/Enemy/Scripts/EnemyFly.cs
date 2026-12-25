@@ -5,9 +5,10 @@ public class EnemyFly : MonoBehaviour
     //---Componets---
     private EnemyScript enemyScript;
     private Rigidbody2D enemyRb;
+    private BoxCollider2D boxCollider;
 
     //---Variables---
-    private bool isTouchingFlyPath = false;
+    private bool isTouchingInAirPlatform = false;
     private GameObject[] inAirPlatforms;
     GameObject closestPlatform = null;
 
@@ -15,28 +16,37 @@ public class EnemyFly : MonoBehaviour
     {
         enemyScript = GetComponent<EnemyScript>();
         enemyRb = GetComponent<Rigidbody2D>();
+        boxCollider = GetComponent<BoxCollider2D>();
         inAirPlatforms = GameObject.FindGameObjectsWithTag("InAirPlatform");
+        print("In-Air Platforms Found: " + inAirPlatforms.Length);
     }
 
     // Update is called once per frame
     void Update()
     {
+        isTouchingInAirPlatform = boxCollider.IsTouchingLayers(LayerMask.GetMask("InAirPlatform"));
         TeleportToPlayer();
     }
 
     private void TeleportToPlayer()
     {
-        if(enemyScript.GetClosestPlayer() == null)  return;
+        if(enemyScript.GetClosestPlayer() == null || isTouchingInAirPlatform)  return;
 
         if(!enemyScript.GetClosestPlayer().GetComponent<BoxCollider2D>().IsTouchingLayers(LayerMask.GetMask("InAirPlatform"))) return;
 
-        gameObject.transform.position = new Vector2(enemyScript.GetClosestPlayer().transform.position.x + (TeleportDirection()*2), enemyScript.GetClosestPlayer().transform.position.y);
+        float error = 0f;
 
-
+        int direction = TeleportDirection();
+        print(direction);
+        gameObject.transform.position = new Vector2(enemyScript.GetClosestPlayer().transform.position.x + (direction*2) - error, enemyScript.GetClosestPlayer().transform.position.y);
+        print("Teleported");
     }
 
     private int TeleportDirection()
     {
+
+        //return -1;
+        
         //player info
         GameObject closestPlayer = enemyScript.GetClosestPlayer(); //get which player we want to reach
         Vector2 closestPlayerPosition = closestPlayer.transform.position;
@@ -60,7 +70,7 @@ public class EnemyFly : MonoBehaviour
 
         foreach (GameObject platform in inAirPlatforms)
         {
-            float distance = Vector2.Distance(transform.position, position);
+            float distance = Vector2.Distance(platform.transform.position, position);
             if (distance < closestDistance)
             {
                 closestDistance = distance;

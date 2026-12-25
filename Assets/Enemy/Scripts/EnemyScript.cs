@@ -132,7 +132,6 @@ public class EnemyScript : MonoBehaviour
     public void GetPlayers()
     {
         players = GameObject.FindGameObjectsWithTag("Player");
-        print(players.Length);
     }
 
     void OnCollisionStay2D(Collision2D collision)
@@ -152,7 +151,6 @@ public class EnemyScript : MonoBehaviour
     private void Climb()
     {
         //if(!isTowerInFront) return;
-        print("Climbing");
         enemyRb.AddForce(new Vector2(0f, 150f*Convert.ToInt32(isUpwardPath)), ForceMode2D.Force);
         //if(isTouchingTower) enemyRb.AddForce(new Vector2(0f, 50f), ForceMode2D.Force);
     }
