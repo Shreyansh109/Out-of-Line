@@ -70,6 +70,7 @@ public class PlayerMovement : NetworkBehaviour
         isGrounded = (
                         boxCollider.IsTouchingLayers(LayerMask.GetMask("Platform")) ||
                         boxCollider.IsTouchingLayers(LayerMask.GetMask("MovingPlatform")) ||
+                        boxCollider.IsTouchingLayers(LayerMask.GetMask("InAirPlatform")) ||
                         boxCollider.IsTouchingLayers(LayerMask.GetMask("Tower"))
                     );
     }
@@ -261,11 +262,11 @@ public class PlayerMovement : NetworkBehaviour
            
             print("Not the owner, skipping jump input.");
             return;
-        }   
+        }
         if (value.isPressed && isGrounded)
         {
-            rb.AddForce(new Vector2(0f, 500f), ForceMode2D.Force); // Apply jump force
-            animator.SetTrigger("isJumping");
+            rb.AddForce(new Vector2(0f, 1500f), ForceMode2D.Force); // Apply jump force
+            animator.SetTrigger("Jump");
             RequestSoundServerRpc(JumpSound);
             isJumping = true;
         }
