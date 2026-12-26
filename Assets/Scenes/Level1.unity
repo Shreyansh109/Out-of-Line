@@ -2855,11 +2855,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenuScript
   pauseMenuUI: {fileID: 1600494699}
---- !u!1 &1000509324 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7107904254451260386, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
-  m_PrefabInstance: {fileID: 6946276980720207279}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1035033514
 GameObject:
   m_ObjectHideFlags: 0
@@ -3416,24 +3411,12 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3734997793787384572, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
   m_PrefabInstance: {fileID: 6946276980720207279}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1000509324}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d51a4e2f1d2769c41991578ad2e310a3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyScript
---- !u!114 &1318813266
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1000509324}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dfa01d84d8a640346b4514150ab29c5e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyFly
 --- !u!1 &1409908879
 GameObject:
   m_ObjectHideFlags: 0
@@ -5434,10 +5417,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 784900157549141309, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
-      propertyPath: m_SpriteSortPoint
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5307980607266662618, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 15.7
@@ -5478,10 +5457,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5786313531905998889, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7107904254451260386, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
       propertyPath: m_Name
       value: Enemy
@@ -5489,10 +5464,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7107904254451260386, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1318813266}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
