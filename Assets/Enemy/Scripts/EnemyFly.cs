@@ -6,6 +6,7 @@ public class EnemyFly : MonoBehaviour
     private EnemyScript enemyScript;
     private Rigidbody2D enemyRb;
     private BoxCollider2D boxCollider;
+    private Animator enemyAnimator;
 
     //---Variables---
     private bool isTouchingInAirPlatform = false;
@@ -17,6 +18,7 @@ public class EnemyFly : MonoBehaviour
         enemyScript = GetComponent<EnemyScript>();
         enemyRb = GetComponent<Rigidbody2D>();
         boxCollider = GetComponent<BoxCollider2D>();
+        enemyAnimator = GetComponent<Animator>();
         inAirPlatforms = GameObject.FindGameObjectsWithTag("InAirPlatform");
         print("In-Air Platforms Found: " + inAirPlatforms.Length);
     }
@@ -37,9 +39,9 @@ public class EnemyFly : MonoBehaviour
         float error = 0f;
 
         int direction = TeleportDirection();
-        print(direction);
+        
         gameObject.transform.position = new Vector2(enemyScript.GetClosestPlayer().transform.position.x + (direction*2) - error, enemyScript.GetClosestPlayer().transform.position.y);
-        print("Teleported");
+        enemyAnimator.SetTrigger("Spawn");
     }
 
     private int TeleportDirection()
