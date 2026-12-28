@@ -18,6 +18,7 @@ public class EnemyScript : MonoBehaviour
     private bool isUpwardPath = false;
     private float movingForce = 60f;
     private GameObject closestPlayer = null;
+    private Vector2 enemyPreviousPosition;
     
     private void Start()
     {
@@ -110,7 +111,7 @@ public class EnemyScript : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             movingForce = 0f; // Stop moving when colliding with a player
-            enemyAnimator.SetBool("isRunning", false);
+            //enemyAnimator.SetBool("isRunning", false);
         }
     }
 
@@ -126,7 +127,21 @@ public class EnemyScript : MonoBehaviour
         if (!isTowerInFront ) //&& LayerMask.LayerToName(other.gameObject.layer) == "Tower"
         {
             movingForce = 60f;
+            enemyAnimator.SetBool("isRunning", true);
         }
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.layer == LayerMask.NameToLayer("Tower"))
+        {
+            enemyPreviousPosition = transform.position;
+        }
+    }
+
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        StuckPreventor(collision);
     }
 
     public void GetPlayers()
@@ -134,13 +149,15 @@ public class EnemyScript : MonoBehaviour
         players = GameObject.FindGameObjectsWithTag("Player");
     }
 
-    void OnCollisionStay2D(Collision2D collision)
-    {
-        StuckPreventor(collision);
-    }
 
     private void StuckPreventor(Collision2D collision)
     {
+        // if (collision.gameObject.layer == LayerMask.NameToLayer("Tower"))
+        // {
+        //     int direction = Math.Sign(transform.position.x - collision.transform.position.x);
+        //     gameObject.transform.position = enemyPreviousPosition;
+        //     gameObject.transform.Translate(0.1f * direction, 0.1f, 0);
+        // }
         if(LayerMask.LayerToName(collision.gameObject.layer) == "Tower" && Physics2D.Distance(boxCollider, collision.gameObject.GetComponent<EdgeCollider2D>()).isOverlapped)
         {
             int direction = Math.Sign(transform.position.x - collision.transform.position.x);
