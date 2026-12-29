@@ -41,6 +41,9 @@ public class EnemyFly : MonoBehaviour
         int direction = TeleportDirection();
         
         gameObject.transform.position = new Vector2(enemyScript.GetClosestPlayer().transform.position.x + (direction*2) - error, enemyScript.GetClosestPlayer().transform.position.y);
+        
+        if (enemyAnimator.GetCurrentAnimatorStateInfo(0).IsName("Spawn")) return;
+            
         enemyAnimator.SetTrigger("Spawn");
     }
 

@@ -152,16 +152,10 @@ public class EnemyScript : MonoBehaviour
 
     private void StuckPreventor(Collision2D collision)
     {
-        // if (collision.gameObject.layer == LayerMask.NameToLayer("Tower"))
-        // {
-        //     int direction = Math.Sign(transform.position.x - collision.transform.position.x);
-        //     gameObject.transform.position = enemyPreviousPosition;
-        //     gameObject.transform.Translate(0.1f * direction, 0.1f, 0);
-        // }
         if(LayerMask.LayerToName(collision.gameObject.layer) == "Tower" && Physics2D.Distance(boxCollider, collision.gameObject.GetComponent<EdgeCollider2D>()).isOverlapped)
         {
             int direction = Math.Sign(transform.position.x - collision.transform.position.x);
-            gameObject.transform.Translate(0.01f * direction, 0.1f, 0);
+            gameObject.transform.Translate(0.01f * direction, 0.01f, 0);
         }  
     }
 
