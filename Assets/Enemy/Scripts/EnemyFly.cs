@@ -10,6 +10,7 @@ public class EnemyFly : MonoBehaviour
 
     //---Variables---
     private bool isTouchingInAirPlatform = false;
+    private GameObject enemyOnPlatform = null;
     private GameObject[] inAirPlatforms;
     GameObject closestPlatform = null;
 
@@ -32,9 +33,11 @@ public class EnemyFly : MonoBehaviour
 
     private void TeleportToPlayer()
     {
-        if(enemyScript.GetClosestPlayer() == null || isTouchingInAirPlatform)  return;
+        if(enemyScript.GetClosestPlayer() == null)  return;
 
         if(!enemyScript.GetClosestPlayer().GetComponent<BoxCollider2D>().IsTouchingLayers(LayerMask.GetMask("InAirPlatform"))) return;
+
+        if(FindClosestInAirPlatfrom(new Vector2(enemyScript.GetClosestPlayer().transform.position.x, enemyScript.GetClosestPlayer().transform.position.y)).name == enemyOnPlatform.name) return;
 
         float error = 0f;
 
@@ -84,5 +87,10 @@ public class EnemyFly : MonoBehaviour
         }
 
         return closestPlatform;
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        enemyOnPlatform = collision.gameObject;
     }
 }
