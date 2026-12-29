@@ -141,7 +141,7 @@ public class EnemyScript : MonoBehaviour
 
     private void OnCollisionStay2D(Collision2D collision)
     {
-        StuckPreventor(collision);
+        //StuckPreventor(collision);
     }
 
     public void GetPlayers()
