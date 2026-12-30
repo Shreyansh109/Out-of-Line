@@ -10,9 +10,11 @@ public class EnemyFly : MonoBehaviour
 
     //---Variables---
     private bool isTouchingInAirPlatform = false;
+    private bool canTeleport = false;
     private GameObject enemyOnPlatform = null;
     private GameObject[] inAirPlatforms;
     GameObject closestPlatform = null;
+    GameObject previousCollision = null;
 
     void Start()
     {
@@ -21,7 +23,7 @@ public class EnemyFly : MonoBehaviour
         boxCollider = GetComponent<BoxCollider2D>();
         enemyAnimator = GetComponent<Animator>();
         inAirPlatforms = GameObject.FindGameObjectsWithTag("InAirPlatform");
-        print("In-Air Platforms Found: " + inAirPlatforms.Length);
+        previousCollision = GameObject.FindGameObjectsWithTag("Enemy")[0];
     }
 
     // Update is called once per frame
@@ -33,12 +35,15 @@ public class EnemyFly : MonoBehaviour
 
     private void TeleportToPlayer()
     {
-        if(enemyScript.GetClosestPlayer() == null)  return;
+        if(enemyScript.GetClosestPlayer() == null || !canTeleport)  return;
+        print("first gate passed");
 
         if(!enemyScript.GetClosestPlayer().GetComponent<BoxCollider2D>().IsTouchingLayers(LayerMask.GetMask("InAirPlatform"))) return;
-
+        print("second gate passed");
+        
         if(FindClosestInAirPlatfrom(new Vector2(enemyScript.GetClosestPlayer().transform.position.x, enemyScript.GetClosestPlayer().transform.position.y)).name == enemyOnPlatform.name) return;
-
+        print("third gate passed");
+        
         float error = 0f;
 
         int direction = TeleportDirection();
@@ -46,8 +51,10 @@ public class EnemyFly : MonoBehaviour
         gameObject.transform.position = new Vector2(enemyScript.GetClosestPlayer().transform.position.x + (direction*2) - error, enemyScript.GetClosestPlayer().transform.position.y);
         
         if (enemyAnimator.GetCurrentAnimatorStateInfo(0).IsName("Spawn")) return;
-            
+        print("fourth gate passed");
+
         enemyAnimator.SetTrigger("Spawn");
+        canTeleport = false;
     }
 
     private int TeleportDirection()
@@ -91,6 +98,12 @@ public class EnemyFly : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        if(collision.gameObject.CompareTag("Player")) return;
         enemyOnPlatform = collision.gameObject;
+        if (previousCollision.name != enemyOnPlatform.name)
+        {
+            previousCollision = enemyOnPlatform;
+            canTeleport = true;
+        }
     }
 }
