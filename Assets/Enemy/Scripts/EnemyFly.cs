@@ -36,13 +36,10 @@ public class EnemyFly : MonoBehaviour
     private void TeleportToPlayer()
     {
         if(enemyScript.GetClosestPlayer() == null || !canTeleport)  return;
-        print("first gate passed");
 
         if(!enemyScript.GetClosestPlayer().GetComponent<BoxCollider2D>().IsTouchingLayers(LayerMask.GetMask("InAirPlatform"))) return;
-        print("second gate passed");
         
         if(FindClosestInAirPlatfrom(new Vector2(enemyScript.GetClosestPlayer().transform.position.x, enemyScript.GetClosestPlayer().transform.position.y)).name == enemyOnPlatform.name) return;
-        print("third gate passed");
         
         float error = 0f;
 
@@ -51,7 +48,6 @@ public class EnemyFly : MonoBehaviour
         gameObject.transform.position = new Vector2(enemyScript.GetClosestPlayer().transform.position.x + (direction*2) - error, enemyScript.GetClosestPlayer().transform.position.y);
         
         if (enemyAnimator.GetCurrentAnimatorStateInfo(0).IsName("Spawn")) return;
-        print("fourth gate passed");
 
         enemyAnimator.SetTrigger("Spawn");
         canTeleport = false;
