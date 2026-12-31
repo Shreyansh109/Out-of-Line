@@ -3418,7 +3418,7 @@ GameObject:
   - component: {fileID: 1200673739}
   - component: {fileID: 1200673740}
   m_Layer: 14
-  m_Name: GameObject
+  m_Name: Preventor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10385,8 +10385,16 @@ PrefabInstance:
       value: Enemy
       objectReference: {fileID: 0}
     - target: {fileID: 7907952796964180205, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
+      propertyPath: m_Radius
+      value: 0.07057929
+      objectReference: {fileID: 0}
+    - target: {fileID: 7907952796964180205, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
       propertyPath: m_Offset.x
-      value: 1.16
+      value: 0.92211366
+      objectReference: {fileID: 0}
+    - target: {fileID: 7907952796964180205, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
+      propertyPath: m_Offset.y
+      value: -0.07999998
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -10408,7 +10416,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6946276980720207280}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a3b4be13e410ae64e9933de01d46e969, type: 3}
   m_Name: 

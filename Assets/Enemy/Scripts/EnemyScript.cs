@@ -102,7 +102,7 @@ public class EnemyScript : MonoBehaviour
 
         if (isTowerInFront)
         {
-            movingForce = 50f;
+            movingForce = 30f;
         }
     }
 
