@@ -73,7 +73,7 @@ public class EnemyScript : MonoBehaviour
     private void Chase()
     {
         // Implement logic to change direction of the enemy
-        if (isTouchingTower)
+        if (isTowerInFront)
         {
             enemyAnimator.SetBool("isRunning",false);
             return;
@@ -124,20 +124,20 @@ public class EnemyScript : MonoBehaviour
         }
 
         
-        if (!isTowerInFront ) //&& LayerMask.LayerToName(other.gameObject.layer) == "Tower"
+        if (!isTowerInFront) //&& LayerMask.LayerToName(other.gameObject.layer) == "Tower"
         {
             movingForce = 60f;
             enemyAnimator.SetBool("isRunning", true);
         }
     }
 
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (collision.gameObject.layer == LayerMask.NameToLayer("Tower"))
-        {
-            enemyPreviousPosition = transform.position;
-        }
-    }
+    // private void OnCollisionEnter2D(Collision2D collision)
+    // {
+    //     if (collision.gameObject.layer == LayerMask.NameToLayer("Tower"))
+    //     {
+    //         enemyPreviousPosition = transform.position;
+    //     }
+    // }
 
     private void OnCollisionStay2D(Collision2D collision)
     {
@@ -150,14 +150,14 @@ public class EnemyScript : MonoBehaviour
     }
 
 
-    private void StuckPreventor(Collision2D collision)
-    {
-        if(LayerMask.LayerToName(collision.gameObject.layer) == "Tower" && Physics2D.Distance(boxCollider, collision.gameObject.GetComponent<EdgeCollider2D>()).isOverlapped)
-        {
-            int direction = Math.Sign(transform.position.x - collision.transform.position.x);
-            gameObject.transform.Translate(0.01f * direction, 0.01f, 0);
-        }  
-    }
+    // private void StuckPreventor(Collision2D collision)
+    // {
+    //     if(LayerMask.LayerToName(collision.gameObject.layer) == "Tower" && Physics2D.Distance(boxCollider, collision.gameObject.GetComponent<EdgeCollider2D>()).isOverlapped)
+    //     {
+    //         int direction = Math.Sign(transform.position.x - collision.transform.position.x);
+    //         gameObject.transform.Translate(0.01f * direction, 0.01f, 0);
+    //     }  
+    // }
 
     private void Climb()
     {
