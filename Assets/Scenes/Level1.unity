@@ -3490,7 +3490,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3734997793787384572, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
   m_PrefabInstance: {fileID: 6946276980720207279}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6946276980720207280}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d51a4e2f1d2769c41991578ad2e310a3, type: 3}
@@ -10372,55 +10372,59 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6340149160385193830, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
-      propertyPath: m_Size.y
-      value: 1.9611168
-      objectReference: {fileID: 0}
-    - target: {fileID: 6340149160385193830, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
-      propertyPath: m_Offset.y
-      value: 0.1444416
-      objectReference: {fileID: 0}
     - target: {fileID: 7107904254451260386, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
       propertyPath: m_Name
       value: Enemy
-      objectReference: {fileID: 0}
-    - target: {fileID: 7907952796964180205, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
-      propertyPath: m_Radius
-      value: 0.07057929
-      objectReference: {fileID: 0}
-    - target: {fileID: 7907952796964180205, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
-      propertyPath: m_Offset.x
-      value: 0.92211366
-      objectReference: {fileID: 0}
-    - target: {fileID: 7907952796964180205, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
-      propertyPath: m_Offset.y
-      value: -0.07999998
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7107904254451260386, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
-      insertIndex: 4
+    - targetCorrespondingSourceObject: {fileID: 5145527847202994238, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 6946276980720207281}
   m_SourcePrefab: {fileID: 100100000, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
 --- !u!1 &6946276980720207280 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 7107904254451260386, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
+  m_CorrespondingSourceObject: {fileID: 5145527847202994238, guid: 490c99e8fed045048b746fbd8bdea7e6, type: 3}
   m_PrefabInstance: {fileID: 6946276980720207279}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6946276980720207281
-MonoBehaviour:
+--- !u!58 &6946276980720207281
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6946276980720207280}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a3b4be13e410ae64e9933de01d46e969, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ClippingPreventor
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.043890953, y: -0.38}
+  m_Radius: 1.9308519
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
